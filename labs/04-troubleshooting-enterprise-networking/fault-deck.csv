@@ -1,0 +1,13 @@
+id,symptom,planted_fault,primary_tests
+1,One client has no network access,Client attached to wrong virtual network,Link state and ipconfig/ip a
+2,Client has a 169.254 address,DHCP service or scope disabled,Lease state and DHCP logs
+3,Two devices behave unpredictably,Duplicate static IP address,ARP table and address inventory
+4,Local access works but internet fails,Wrong default gateway,Route table and gateway ping
+5,IP ping works but websites fail,Invalid DNS server,DNS lookup versus IP ping
+6,Domain logon fails but internet works,Client DNS points away from DC01,ipconfig and SRV lookup
+7,Sales cannot reach an allowed Office service,Firewall rule disabled,Path test and firewall logs
+8,Finance is reachable when it should not be,Overly broad allow rule,Rule order and denied-path test
+9,Branch cannot resolve HQ names,VPN tunnel down,Tunnel status and branch route table
+10,Branch reaches HQ by IP but not by name,Branch DNS option incorrect,DHCP options and nslookup
+11,Shared drive fails for one department,GPO linked to wrong OU,gpresult and OU membership
+12,Monitoring reports a host down but users are fine,ICMP blocked while services remain up,Service check versus ping

@@ -1,0 +1,6 @@
+interface,action,source,destination,ports,purpose
+LAN1 Office,Pass,192.168.10.0/24,192.168.20.0/24,ICMP + required services,Prove inter-segment routing in v1
+LAN2 Sales,Pass,192.168.20.0/24,192.168.10.0/24,ICMP + required services,Return/test traffic in v1
+LAN1 Office,Pass,192.168.10.0/24,Internet,80/443/53,Web and DNS access
+LAN2 Sales,Pass,192.168.20.0/24,Internet,80/443/53,Web and DNS access
+WAN,Block,Any,LAN networks,Any,No unsolicited inbound access

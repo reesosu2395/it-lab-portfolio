@@ -1,0 +1,7 @@
+ticket_id,priority,category,status,response_minutes,resolution_hours
+1001,P1,Network,Resolved,10,2.5
+1002,P2,Password & Accounts,Resolved,45,3.0
+1003,P2,Software,Resolved,90,6.0
+1004,P3,Hardware,Resolved,180,30.0
+1005,P3,Email,Open,120,
+1006,P4,Software,Resolved,600,72.0

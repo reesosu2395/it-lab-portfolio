@@ -1,0 +1,74 @@
+# IT Lab Portfolio — Rees Nelson
+
+Five connected, virtual IT labs that build one environment in stages: a small-business network, an Active Directory domain, a working help desk, an enterprise network with controlled troubleshooting faults, and monitoring that catches failures before users report them.
+
+> **Status:** Build-ready portfolio. Each lab includes the design, build runbook, configuration tables, scripts, validation tests, and evidence checklist. Update the status and add screenshots/output as each lab is executed — do not mark a lab complete until its validation checklist passes.
+
+## The labs
+
+| # | Lab | What it proves | Status |
+|---|---|---|---|
+| 01 | [Help Desk Lab](labs/01-help-desk-lab/README.md) | Ticket triage, account support, SLA practice, knowledge-base writing | Build-ready |
+| 02 | [Small Business Network](labs/02-small-business-network/README.md) | pfSense routing, DHCP, DNS, segmentation, firewall basics | Build-ready |
+| 03 | [Network Monitoring](labs/03-network-monitoring/README.md) | Zabbix, SNMP, agents, dashboards, tested alerts | Build-ready |
+| 04 | [Network Troubleshooting + Enterprise Networking](labs/04-troubleshooting-enterprise-networking/README.md) | VLAN-style segmentation, branch VPN, least-privilege rules, fault diagnosis | Build-ready |
+| 05 | [Active Directory / Identity](labs/05-active-directory-identity/README.md) | Domain services, OUs, groups, GPOs, DNS, account lifecycle | Build-ready |
+
+## Recommended build order
+
+The folders keep the portfolio order above. Build them in dependency order:
+
+**02 Small Business Network → 05 Active Directory → 01 Help Desk → 04 Enterprise + Troubleshooting → 03 Monitoring**
+
+## Shared lab design
+
+```mermaid
+flowchart TB
+    Internet --> PFS["pfSense HQ<br/>router / firewall / DHCP"]
+    PFS --> Office["Office VLAN 10<br/>192.168.10.0/24"]
+    PFS --> Sales["Sales VLAN 20<br/>192.168.20.0/24"]
+    PFS --> Finance["Finance VLAN 30<br/>192.168.30.0/24"]
+    PFS --> HR["HR VLAN 40<br/>192.168.40.0/24"]
+    PFS <-->|"site-to-site VPN"| Branch["Branch<br/>10.10.0.0/24"]
+    Office --> DC["DC01<br/>192.168.10.10<br/>AD + DNS"]
+    Office --> HD["HELPDESK01<br/>192.168.10.20<br/>osTicket"]
+    Office --> MON["MON01<br/>192.168.10.30<br/>Zabbix"]
+```
+
+Full addressing is in [shared/ip-plan.csv](shared/ip-plan.csv). The monitoring server uses `.30` so it does not collide with the help-desk server at `.20`.
+
+## Skills demonstrated
+
+- Windows Server, Active Directory, Group Policy, DNS, DHCP
+- pfSense routing, segmentation, firewall policy, site-to-site VPN
+- Help-desk intake, prioritization, escalation, documentation, and KB writing
+- Systematic troubleshooting across physical, addressing, routing, DNS, DHCP, firewall, and identity layers
+- Zabbix monitoring, SNMP, agents, triggers, dashboards, and incident response
+- PowerShell, Bash, and Python automation for repeatable setup and validation
+
+## Host
+
+Designed for a Linux host running KVM/QEMU + virt-manager. It also adapts to VirtualBox or VMware Workstation by recreating the same isolated networks.
+
+| Host RAM | Practical approach |
+|---|---|
+| 8 GB | Run pfSense plus one or two VMs at a time |
+| 16 GB | Run the core network, DC, help desk, monitoring, and clients together |
+| 32 GB | Run the full enterprise version, including branch and optional second DC |
+
+Budget roughly 140 GB of thin-provisioned disk for the full set.
+
+## Evidence standard
+
+Every lab has an `evidence/` folder. Add:
+
+1. A diagram or screenshot of the finished configuration.
+2. Command output proving the validation tests passed.
+3. One short write-up: what was built, what broke, how it was diagnosed, and what would be done differently.
+4. No passwords, product keys, public IP addresses, or personal data.
+
+See [docs/evidence-guide.md](docs/evidence-guide.md).
+
+## Safety
+
+This is an isolated home-lab design. Use evaluation/trial software only under its license terms, keep lab networks isolated from production systems, and never reuse real passwords in scripts or screenshots.

@@ -1,0 +1,7 @@
+alert,condition,severity,test,recovery_proof
+Host down,ICMP fails for 2 minutes,High,Shut down a test client,Host returns green after restart
+High disk use,Disk above 80 percent,Warning,Fill a test volume or lower lab threshold,Alert clears after cleanup
+High CPU,CPU above lab threshold for 5 minutes,Warning,Run a controlled load test,Alert clears after load stops
+Web service down,HTTP check fails,High,Stop test web service,Page loads and trigger clears
+VPN tunnel down,Branch gateway unreachable through tunnel,High,Disable tunnel in a maintenance test,Branch host reachable again
+DNS failure,Name resolution check fails,High,Stop DNS in a controlled snapshot test,Resolution succeeds again

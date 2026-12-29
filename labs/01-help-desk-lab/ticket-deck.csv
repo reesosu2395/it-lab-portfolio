@@ -1,0 +1,13 @@
+id,user_report,hidden_root_cause,skills
+1,"I can't log in; it says my account is locked",Repeated failed attempts,AD unlock and user coaching
+2,"My password expired and now nothing works",Expired password and stale sessions,Password reset and sign-in verification
+3,"I can't get to the shared drive",Drive-map GPO scoped to the wrong OU,GPO scope and gpresult
+4,"The internet is down",One client has invalid static DNS,ipconfig and DNS method
+5,"I can't print",Stopped print spooler or stuck queue,Windows services and queue clearing
+6,"This software won't install",Standard user lacks admin rights,Least privilege and approval documentation
+7,"My computer is so slow",Startup bloat and a runaway process,Task Manager and startup review
+8,"I got a weird email asking me to verify my password",Simulated phishing message,Phishing triage and reporting
+9,"New hire starts Monday and needs everything",New account and access request,Onboarding checklist
+10,"I moved desks and the wall jack does not work",Client connected to the wrong segment,Network triage
+11,"Outlook/Teams will not sign in",Cached credentials after password change,Credential Manager
+12,"Make sure this never happens again",Repeat incident requiring prevention,Root-cause analysis and preventive change

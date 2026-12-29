@@ -1,0 +1,5 @@
+[
+  {"name": "DC01 DNS", "host": "192.168.10.10", "port": 53},
+  {"name": "Help desk HTTP", "host": "192.168.10.20", "port": 80},
+  {"name": "Zabbix frontend", "host": "192.168.10.30", "port": 80}
+]

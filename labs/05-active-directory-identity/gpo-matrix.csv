@@ -1,0 +1,6 @@
+policy,linked_to,setting,purpose,proof
+Account lockout,Domain,5 invalid attempts / 15 minute lockout,Slow password guessing,Deliberate lockout and unlock
+Password policy,Domain,Minimum length and history per lab policy,Consistent account baseline,RSOP/gpresult output
+Office drive map,OU=Office,Map a lab share for Office users,Department resource access,Drive appears only for Office user
+Workstation screen lock,OU=Workstations,Lock after inactivity,Reduce unattended-session risk,Timed lock test
+Control Panel restriction,OU=Sales,Restrict selected settings,Least-privilege practice,Sales user test

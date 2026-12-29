@@ -1,0 +1,9 @@
+host,ip,method,signals
+PFS-HQ,192.168.10.1,ICMP + SNMP,Uptime/interface traffic/errors
+DC01,192.168.10.10,ICMP + agent,CPU/memory/disk/uptime/DNS
+HELPDESK01,192.168.10.20,ICMP + agent + HTTP,CPU/memory/disk/web availability
+MON01,192.168.10.30,Agent,CPU/memory/disk/database health
+WS-OFFICE-01,DHCP reservation recommended,ICMP + agent,CPU/memory/disk/uptime
+WS-SALES-01,DHCP reservation recommended,ICMP + agent,CPU/memory/disk/uptime
+PFS-BRANCH,10.10.0.1,ICMP + SNMP,Uptime/VPN/interface traffic
+WS-BRANCH-01,DHCP reservation recommended,ICMP + agent,CPU/memory/disk/uptime

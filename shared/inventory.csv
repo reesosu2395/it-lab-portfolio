@@ -1,0 +1,9 @@
+hostname,role,segment,ip,os_or_platform
+PFS-HQ,Router/firewall/DHCP,All HQ segments,.1 on each segment,pfSense
+DC01,Domain controller/DNS,Office,192.168.10.10,Windows Server evaluation
+HELPDESK01,Ticketing server,Office,192.168.10.20,Ubuntu Server + osTicket
+MON01,Monitoring server,Office,192.168.10.30,Ubuntu/Debian + Zabbix
+WS-OFFICE-01,Domain client,Office,DHCP,Windows client evaluation
+WS-SALES-01,Department client,Sales,DHCP,Linux or Windows client
+PFS-BRANCH,Branch router/firewall,Branch,10.10.0.1,pfSense
+WS-BRANCH-01,Branch client,Branch,DHCP,Linux or Windows client

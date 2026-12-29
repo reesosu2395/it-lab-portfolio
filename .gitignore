@@ -1,0 +1,11 @@
+*.iso
+*.qcow2
+*.vmdk
+*.vdi
+*.ova
+*.ovf
+.env
+*password*
+*secret*
+.DS_Store
+__pycache__/

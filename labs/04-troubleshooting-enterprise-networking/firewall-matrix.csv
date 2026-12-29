@@ -1,0 +1,13 @@
+source,destination,service,action,reason
+Office,DC01,DNS/Kerberos/LDAP/SMB as required,Allow,Domain services
+Sales,DC01,DNS/Kerberos/LDAP as required,Allow,Domain authentication
+Finance,DC01,DNS/Kerberos/LDAP as required,Allow,Domain authentication
+HR,DC01,DNS/Kerberos/LDAP as required,Allow,Domain authentication
+Branch,DC01,DNS/Kerberos/LDAP as required,Allow,Branch domain access through VPN
+All departments,Internet,HTTP/HTTPS/DNS through approved resolver,Allow,Business web access
+Sales,Finance,Any,Deny,Department isolation
+Sales,HR,Any,Deny,Department isolation
+Finance,HR,Any,Deny,Restricted-department isolation
+HR,Finance,Any,Deny,Restricted-department isolation
+Branch,Finance/HR,Any,Deny,Branch receives core services only
+WAN,All LANs,Any,Deny,No unsolicited inbound access
