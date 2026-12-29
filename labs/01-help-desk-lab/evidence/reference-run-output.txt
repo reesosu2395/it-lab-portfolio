@@ -1,0 +1,24 @@
+== Lab 01 reference run: HTTP ticket app (sqlite) at 127.10.0.20:8080 ==
+Simulates HELPDESK01 192.168.10.20 / helpdesk.lab.local; NOT osTicket.
+GET /health -> 200 {'status': 'up', 'service': 'helpdesk-reference'}
+[PASS] Ticket service health endpoint up 
+Filed 12 tickets from ticket-deck.csv (user wording, no root cause leaked)
+[PASS] All 12 deck tickets filed via HTTP API 
+Resolved 12/12 with root cause + verification recorded
+[PASS] All 12 tickets resolved with root cause 
+Knowledge base articles published: 4
+  KB: Account locked out: user cannot sign in
+  KB: “Internet is down” on one computer
+  KB: Shared drive missing after department move (GPO scope)
+  KB: Cached credentials after password change
+[PASS] At least 4 KB articles published 
+
+== Repo sla_report.py on exported ticket data ==
+Tickets: 12
+By priority: {'P1': 1, 'P2': 5, 'P3': 5, 'P4': 1}
+By category: {'Email': 1, 'Hardware': 2, 'Network': 3, 'Password & Accounts': 3, 'Security': 1, 'Software': 2}
+SLA breaches: none
+[PASS] SLA report generated from real export 
+[PASS] No SLA breaches in reference run 
+
+RESULT: 6/6 checks passed

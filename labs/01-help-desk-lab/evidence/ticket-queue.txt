@@ -1,0 +1,17 @@
+== Ticket queue (final state, from sqlite via HTTP API) ==
+ID  Priority  Category              Status    Subject
+1   P2        Password & Accounts   Resolved  I can't log in; it says my account is locked
+2   P2        Password & Accounts   Resolved  My password expired and now nothing works
+3   P3        Network               Resolved  I can't get to the shared drive
+4   P2        Network               Resolved  The internet is down
+5   P3        Hardware              Resolved  I can't print
+6   P3        Software              Resolved  This software won't install
+7   P3        Hardware              Resolved  My computer is so slow
+8   P1        Security              Resolved  I got a weird email asking me to verify my password
+9   P2        Password & Accounts   Resolved  New hire starts Monday and needs everything
+10  P2        Network               Resolved  I moved desks and the wall jack does not work
+11  P3        Email                 Resolved  Outlook/Teams will not sign in
+12  P4        Software              Resolved  Make sure this never happens again
+
+12/12 resolved. Each ticket: intake -> triage -> diagnose -> fix -> verify -> KB.
+Reference app is a stdlib equivalent; osTicket on Ubuntu VM still pending on Rees's host.

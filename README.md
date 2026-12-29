@@ -2,17 +2,17 @@
 
 Five connected, virtual IT labs that build one environment in stages: a small-business network, an Active Directory domain, a working help desk, an enterprise network with controlled troubleshooting faults, and monitoring that catches failures before users report them.
 
-> **Status:** Build-ready portfolio. Each lab includes the design, build runbook, configuration tables, scripts, validation tests, and evidence checklist. Update the status and add screenshots/output as each lab is executed — do not mark a lab complete until its validation checklist passes.
+> **Status:** Reference run completed 2026-12-29 — personal VM build pending. Each lab was executed as a functional equivalent on a cloud VM (47/47 automated checks passed, screenshot evidence in each lab's `evidence/` folder; see [RUN-REPORT.md](RUN-REPORT.md)). The pfSense/Windows Server build on a personal Linux host is still to come — labs are not marked complete until that validation passes.
 
 ## The labs
 
 | # | Lab | What it proves | Status |
 |---|---|---|---|
-| 01 | [Help Desk Lab](labs/01-help-desk-lab/README.md) | Ticket triage, account support, SLA practice, knowledge-base writing | Build-ready |
-| 02 | [Small Business Network](labs/02-small-business-network/README.md) | pfSense routing, DHCP, DNS, segmentation, firewall basics | Build-ready |
-| 03 | [Network Monitoring](labs/03-network-monitoring/README.md) | Zabbix, SNMP, agents, dashboards, tested alerts | Build-ready |
-| 04 | [Network Troubleshooting + Enterprise Networking](labs/04-troubleshooting-enterprise-networking/README.md) | VLAN-style segmentation, branch VPN, least-privilege rules, fault diagnosis | Build-ready |
-| 05 | [Active Directory / Identity](labs/05-active-directory-identity/README.md) | Domain services, OUs, groups, GPOs, DNS, account lifecycle | Build-ready |
+| 01 | [Help Desk Lab](labs/01-help-desk-lab/README.md) | Ticket triage, account support, SLA practice, knowledge-base writing | Reference run completed — personal VM build pending |
+| 02 | [Small Business Network](labs/02-small-business-network/README.md) | pfSense routing, DHCP, DNS, segmentation, firewall basics | Reference run completed — personal VM build pending |
+| 03 | [Network Monitoring](labs/03-network-monitoring/README.md) | Zabbix, SNMP, agents, dashboards, tested alerts | Reference run completed — personal VM build pending |
+| 04 | [Network Troubleshooting + Enterprise Networking](labs/04-troubleshooting-enterprise-networking/README.md) | VLAN-style segmentation, branch VPN, least-privilege rules, fault diagnosis | Reference run completed — personal VM build pending |
+| 05 | [Active Directory / Identity](labs/05-active-directory-identity/README.md) | Domain services, OUs, groups, GPOs, DNS, account lifecycle | Reference run completed — personal VM build pending |
 
 ## Recommended build order
 

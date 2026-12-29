@@ -1,6 +1,6 @@
 # Lab 02 — Small Business Network
 
-**Status:** Build-ready  
+**Status:** Reference run completed 2026-12-29 — personal VM build pending (see `../../RUN-REPORT.md`)  
 **Build first.** This lab creates the network every other lab reuses.
 
 ## Objective

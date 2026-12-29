@@ -1,6 +1,6 @@
 # Lab 04 — Network Troubleshooting + Enterprise Networking
 
-**Status:** Build-ready  
+**Status:** Reference run completed 2026-12-29 — personal VM build pending (see `../../RUN-REPORT.md`)  
 **Build fourth.** This lab scales the small-business network into a segmented multi-site design, then uses controlled faults to prove systematic diagnosis.
 
 ## Part A — Enterprise network

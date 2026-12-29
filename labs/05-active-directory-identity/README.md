@@ -1,6 +1,6 @@
 # Lab 05 — Active Directory / Identity
 
-**Status:** Build-ready  
+**Status:** Reference run completed 2026-12-29 — personal VM build pending (see `../../RUN-REPORT.md`)  
 **Build second**, immediately after the small-business network.
 
 ## Objective

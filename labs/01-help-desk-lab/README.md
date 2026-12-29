@@ -1,6 +1,6 @@
 # Lab 01 — Help Desk Lab
 
-**Status:** Build-ready  
+**Status:** Reference run completed 2026-12-29 — personal VM build pending (see `../../RUN-REPORT.md`)  
 **Build third**, after the network and Active Directory labs.
 
 ## Objective

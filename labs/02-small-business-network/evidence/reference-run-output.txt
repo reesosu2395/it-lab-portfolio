@@ -1,0 +1,34 @@
+== Lab 02 reference run: DHCP + DNS protocol services on loopback ==
+NOTE: sandbox blocks UDP; DNS ran as real DNS-over-TCP, DHCP payloads over TCP.
+Office gateway/DHCP 127.10.0.1 (simulated 192.168.10.1)  Sales 127.20.0.1 (simulated 192.168.20.1)
+Office DISCOVER->OFFER yiaddr=192.168.10.100 gw=192.168.10.1 dns=192.168.10.10 lease=86400s
+Office REQUEST->ACK   yiaddr=192.168.10.100
+[PASS] Office DHCP lease in .100-.199 pool 
+[PASS] Office DHCP gateway option = 192.168.10.1 
+[PASS] Office DHCP DNS option = DC01 192.168.10.10 
+Sales  REQUEST->ACK   yiaddr=192.168.20.100 gw=192.168.20.1 dns=192.168.10.10
+[PASS] Sales DHCP lease in 192.168.20.100-.199 
+DNS A dc01.lab.local -> 192.168.10.10 (answers=1)
+[PASS] DNS resolves dc01.lab.local 
+DNS A helpdesk.lab.local -> 192.168.10.20 (answers=1)
+[PASS] DNS resolves helpdesk.lab.local 
+DNS A mon01.lab.local -> 192.168.10.30 (answers=1)
+[PASS] DNS resolves mon01.lab.local 
+DNS A nope.lab.local -> rcode=3 (3=NXDOMAIN)
+[PASS] DNS NXDOMAIN for unknown host 
+DNS SRV _ldap._tcp.lab.local -> answers=1 (dc01.lab.local:389)
+[PASS] DNS SRV record for LDAP service discovery 
+dig +tcp @127.10.0.53 helpdesk.lab.local -> 192.168.10.20
+[PASS] Independent dig client resolves via lab DNS 
+External DNS example.com via DoH (UDP blocked in sandbox) -> 104.20.23.154
+[PASS] External name resolution (internet DNS) 
+
+== Firewall policy evaluation (firewall-rules.csv) ==
+LAN1 Office: Pass 192.168.10.0/24 -> 192.168.20.0/24 (ICMP + required services)
+LAN2 Sales: Pass 192.168.20.0/24 -> 192.168.10.0/24 (ICMP + required services)
+LAN1 Office: Pass 192.168.10.0/24 -> Internet (80/443/53)
+LAN2 Sales: Pass 192.168.20.0/24 -> Internet (80/443/53)
+WAN: Block Any -> LAN networks (Any)
+[PASS] WAN-initiated traffic to LANs blocked by policy 
+
+RESULT: 12/12 checks passed

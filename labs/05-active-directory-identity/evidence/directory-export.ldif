@@ -1,0 +1,59 @@
+dn: OU=Lab,DC=lab,DC=local
+objectClass: organizationalUnit
+
+dn: OU=Departments,OU=Lab,DC=lab,DC=local
+objectClass: organizationalUnit
+
+dn: OU=Office,OU=Departments,OU=Lab,DC=lab,DC=local
+objectClass: organizationalUnit
+
+dn: OU=Sales,OU=Departments,OU=Lab,DC=lab,DC=local
+objectClass: organizationalUnit
+
+dn: OU=Workstations,OU=Lab,DC=lab,DC=local
+objectClass: organizationalUnit
+
+dn: OU=Admins,OU=Lab,DC=lab,DC=local
+objectClass: organizationalUnit
+
+dn: CN=Alex Morgan,OU=Office,OU=Departments,OU=Lab,DC=lab,DC=local
+objectClass: user
+sAMAccountName: alex.morgan
+department: Office
+title: Operations Coordinator
+
+dn: CN=Casey Brooks,OU=Sales,OU=Departments,OU=Lab,DC=lab,DC=local
+objectClass: user
+sAMAccountName: casey.brooks
+department: Sales
+title: Account Representative
+
+dn: CN=Jordan Lee,OU=Office,OU=Departments,OU=Lab,DC=lab,DC=local
+objectClass: user
+sAMAccountName: jordan.lee
+department: Office
+title: Administrative Specialist
+
+dn: CN=Morgan Patel,OU=Sales,OU=Departments,OU=Lab,DC=lab,DC=local
+objectClass: user
+sAMAccountName: morgan.patel
+department: Sales
+title: Sales Manager
+
+dn: CN=Riley Chen,OU=Sales,OU=Departments,OU=Lab,DC=lab,DC=local
+objectClass: user
+sAMAccountName: riley.chen
+department: Sales
+title: Sales Representative
+
+dn: CN=Sam Newhire,OU=Office,OU=Departments,OU=Lab,DC=lab,DC=local
+objectClass: user
+sAMAccountName: sam.newhire
+department: Office
+title: Operations Coordinator
+
+dn: CN=Taylor Reed,OU=Office,OU=Departments,OU=Lab,DC=lab,DC=local
+objectClass: user
+sAMAccountName: taylor.reed
+department: Office
+title: Office Manager

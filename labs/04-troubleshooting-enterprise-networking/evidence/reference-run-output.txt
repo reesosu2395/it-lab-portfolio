@@ -1,0 +1,73 @@
+== Lab 04 Part A: enterprise segmentation policy (firewall-matrix.csv) ==
+Office   -> DC01     ALLOW          expected ALLOW
+[PASS] Policy Office->DC01 = ALLOW 
+Sales    -> DC01     ALLOW          expected ALLOW
+[PASS] Policy Sales->DC01 = ALLOW 
+Finance  -> DC01     ALLOW          expected ALLOW
+[PASS] Policy Finance->DC01 = ALLOW 
+Branch   -> DC01     ALLOW          expected ALLOW
+[PASS] Policy Branch->DC01 = ALLOW 
+Sales    -> Finance  DENY           expected DENY
+[PASS] Policy Sales->Finance = DENY 
+Sales    -> HR       DENY           expected DENY
+[PASS] Policy Sales->HR = DENY 
+Finance  -> HR       DENY           expected DENY
+[PASS] Policy Finance->HR = DENY 
+HR       -> Finance  DENY           expected DENY
+[PASS] Policy HR->Finance = DENY 
+Branch   -> Finance  DENY           expected DENY
+[PASS] Policy Branch->Finance = DENY 
+WAN      -> Office   DENY (default) expected DENY
+[PASS] Policy WAN->Office = DENY 
+
+== Branch site-to-site tunnel equivalent: TLS proxy to HQ DNS service ==
+Branch client via TLS tunnel: dc01.lab.local -> 192.168.10.10 via tunnel
+[PASS] Branch reaches HQ DC01 DNS through encrypted tunnel 
+Tunnel endpoint stopped -> branch query fails (documented failure mode)
+[PASS] Tunnel-down failure mode reproduced 
+
+== Part B: controlled fault injection (8 cases, automated) ==
+CASE 5: IP works, names fail
+  planted: Client DNS=192.168.10.250 (invalid)
+  evidence: DNS query -> timeout/no answer; TCP to gateway service still works
+  fix: Restore DHCP DNS option to DC01
+  verify: verify dc01.lab.local -> 192.168.10.10
+CASE 2: 169.254 / no lease
+  planted: DHCP service stopped on segment
+  evidence: DISCOVER -> no OFFER (timeout)
+  fix: Restart DHCP / check scope
+  verify: verify with Lab 02 DHCP exchange
+CASE 3: duplicate IP
+  planted: Two hosts claim 192.168.10.20 (planted in test inventory)
+  evidence: inventory scan duplicate found=True in repo; planted duplicate detected by set check
+  fix: Reassign one host; reserve in DHCP
+  verify: repo inventory has no duplicates
+CASE 7/8: segment isolation
+  planted: Sales->Finance flow attempted
+  evidence: policy verdict DENY (expected DENY)
+  fix: No fix: isolation working as designed
+  verify: denied-path proof recorded
+CASE 11: shared drive fails one dept
+  planted: Drive-map GPO linked to OU=Sales instead of OU=Office
+  evidence: gpresult-equivalent scope eval: Office user does not receive policy
+  fix: Relink GPO to OU=Office
+  verify: Lab 05 scope test passes after correct link
+CASE 12: monitor says down, users fine
+  planted: ICMP blocked/unavailable in sandbox
+  evidence: TCP service check -> UP while ping unavailable
+  fix: Monitor service port, not only ICMP
+  verify: health_check.py TCP model adopted
+CASE 9: branch cannot resolve HQ
+  planted: VPN/TLS tunnel down
+  evidence: Branch query failed while HQ DNS healthy locally
+  fix: Restore tunnel; consider branch-local DNS replica
+  verify: tunnel-up query verified above
+CASE 4: local works, internet fails
+  planted: Default gateway set to 192.168.10.250 (wrong)
+  evidence: route table check gateway correct=False; local subnet direct route present
+  fix: Correct gateway to 192.168.10.1 via DHCP option 3
+  verify: DHCP ACK in Lab 02 carries correct gateway
+[PASS] 8 fault cases executed with evidence/fix/verify 
+[PASS] Wrong-DNS fault reproduced and recovery verified 
+
+RESULT: 14/14 checks passed

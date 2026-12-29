@@ -1,6 +1,6 @@
 # Lab 03 — Network Monitoring
 
-**Status:** Build-ready  
+**Status:** Reference run completed 2026-12-29 — personal VM build pending (see `../../RUN-REPORT.md`)  
 **Build last**, so it watches the finished enterprise lab.
 
 ## Objective

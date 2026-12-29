@@ -1,0 +1,43 @@
+== Lab 05 reference run: directory service equivalent (not Windows AD) ==
+Domain lab.local  DC01 192.168.10.10 (design)  Passwords: PBKDF2-HMAC-SHA256, throwaway runtime secret
+
+-- OU tree --
+  OU=Lab,DC=lab,DC=local
+  OU=Departments,OU=Lab,DC=lab,DC=local
+  OU=Office,OU=Departments,OU=Lab,DC=lab,DC=local
+  OU=Sales,OU=Departments,OU=Lab,DC=lab,DC=local
+  OU=Workstations,OU=Lab,DC=lab,DC=local
+  OU=Admins,OU=Lab,DC=lab,DC=local
+-- Groups --  GG-Office-Users, GG-Sales-Users, GG-Helpdesk
+-- Users seeded from users.csv --
+  alex.morgan    Office  Operations Coordinator     OU=Office
+  casey.brooks   Sales   Account Representative     OU=Sales
+  jordan.lee     Office  Administrative Specialist  OU=Office
+  morgan.patel   Sales   Sales Manager              OU=Sales
+  riley.chen     Sales   Sales Representative       OU=Sales
+  taylor.reed    Office  Office Manager             OU=Office
+[PASS] 6 OUs created 
+[PASS] 6 users seeded from users.csv 
+[PASS] Department group memberships assigned 
+
+-- Authentication & lockout (policy: 5 attempts) --
+auth alex.morgan correct password -> success
+[PASS] Domain-style logon succeeds with correct password 
+auth casey.brooks 5x wrong password -> locked
+[PASS] Account locks after 5 failed attempts 
+auth casey.brooks correct password while locked -> locked
+[PASS] Locked account rejects even correct password 
+help desk unlock -> auth -> success
+[PASS] Unlock restores logon 
+leaver riley.chen disabled -> auth -> disabled/unknown
+[PASS] Disabled leaver account cannot log on 
+new hire sam.newhire created in OU=Office, GG-Office-Users, must_change_at_logon=True
+[PASS] New-hire provisioning with forced password change 
+
+-- GPO evaluation (gpo-matrix.csv) --
+Office drive-map GPO -> alex.morgan (Office): APPLIES
+Office drive-map GPO -> morgan.patel (Sales):  does not apply
+[PASS] Drive-map GPO applies to Office user only 
+LDIF export written: directory-export.ldif (13 entries, no password hashes)
+
+RESULT: 10/10 checks passed

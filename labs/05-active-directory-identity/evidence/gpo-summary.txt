@@ -1,0 +1,10 @@
+== GPO matrix (gpo-matrix.csv) ==
+Account lockout              -> Domain           5 invalid attempts / 15 minute lockout
+Password policy              -> Domain           Minimum length and history per lab policy
+Office drive map             -> OU=Office        Map a lab share for Office users
+Workstation screen lock      -> OU=Workstations  Lock after inactivity
+Control Panel restriction    -> OU=Sales         Restrict selected settings
+
+Reference run: sqlite directory equivalent with real PBKDF2 auth,
+lockout, lifecycle, and GPO-scope evaluation. NOT Windows Server AD.
+Still requires Rees's host: DC promotion, domain join, real GPOs, gpresult.

@@ -1,0 +1,6 @@
+DC01 DNS/TCP (127.10.0.10:8053): 100.0%
+HELPDESK01 HTTP (127.10.0.20:8080): 100.0%
+MON01 frontend (127.10.0.30:8081): 100.0%
+Branch client (127.10.0.40:8082): 68.8%
+t=09s ALERT HOST DOWN branch client (2 consecutive failed polls)
+t=12s RECOVERY branch client reachable again

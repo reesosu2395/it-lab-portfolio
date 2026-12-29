@@ -1,0 +1,39 @@
+== Lab 03 reference run: poller watching real local TCP services ==
+Simulates MON01 192.168.10.30 / Zabbix; NOT Zabbix. ICMP unavailable in sandbox -> TCP checks.
+-- repo health_check.py --
+UP   DC01 DNS/TCP (127.10.0.10:8053) 127.10.0.10:8053
+UP   HELPDESK01 HTTP (127.10.0.20:8080) 127.10.0.20:8080
+UP   MON01 frontend (127.10.0.30:8081) 127.10.0.30:8081
+UP   Branch client (127.10.0.40:8082) 127.10.0.40:8082
+[PASS] health_check.py reports all services UP 
+t=00s DC01:UP HELPDESK01:UP MON01:UP Branch:UP mem=92.6% disk=1.8% load=0.63
+t=01s DC01:UP HELPDESK01:UP MON01:UP Branch:UP mem=92.3% disk=1.8% load=0.63
+t=02s DC01:UP HELPDESK01:UP MON01:UP Branch:UP mem=92.3% disk=1.8% load=0.58
+t=03s DC01:UP HELPDESK01:UP MON01:UP Branch:UP mem=92.3% disk=1.8% load=0.58
+t=04s DC01:UP HELPDESK01:UP MON01:UP Branch:UP mem=92.3% disk=1.8% load=0.58
+t=05s DC01:UP HELPDESK01:UP MON01:UP Branch:UP mem=92.3% disk=1.8% load=0.58
+t=06s deliberate outage: branch service stopped
+t=06s DC01:UP HELPDESK01:UP MON01:UP Branch:UP mem=92.3% disk=1.8% load=0.58
+t=07s DC01:UP HELPDESK01:UP MON01:UP Branch:DOWN mem=92.3% disk=1.8% load=0.54
+t=08s DC01:UP HELPDESK01:UP MON01:UP Branch:DOWN mem=92.3% disk=1.8% load=0.54
+t=09s ALERT HOST DOWN branch client (2 consecutive failed polls)
+t=09s DC01:UP HELPDESK01:UP MON01:UP Branch:DOWN mem=92.3% disk=1.8% load=0.54
+t=10s DC01:UP HELPDESK01:UP MON01:UP Branch:DOWN mem=92.2% disk=1.8% load=0.54
+t=11s DC01:UP HELPDESK01:UP MON01:UP Branch:DOWN mem=92.2% disk=1.8% load=0.54
+t=12s recovery: branch service restarted
+t=12s RECOVERY branch client reachable again
+t=12s DC01:UP HELPDESK01:UP MON01:UP Branch:UP mem=92.6% disk=1.8% load=0.49
+t=13s DC01:UP HELPDESK01:UP MON01:UP Branch:UP mem=92.6% disk=1.8% load=0.49
+t=14s DC01:UP HELPDESK01:UP MON01:UP Branch:UP mem=92.6% disk=1.8% load=0.49
+t=15s DC01:UP HELPDESK01:UP MON01:UP Branch:UP mem=92.6% disk=1.8% load=0.49
+[PASS] Host-down alert fired during deliberate outage 
+[PASS] Recovery detected after restart 
+-- availability over polling window --
+DC01 DNS/TCP (127.10.0.10:8053): 100.0%
+HELPDESK01 HTTP (127.10.0.20:8080): 100.0%
+MON01 frontend (127.10.0.30:8081): 100.0%
+Branch client (127.10.0.40:8082): 68.8%
+[PASS] Branch availability reflects outage (<100%) 
+[PASS] Core services 100% available 
+
+RESULT: 5/5 checks passed

@@ -1,0 +1,13 @@
+== Fault deck results (8 of 12 cases automated in reference run) ==
+5: IP works, names fail: DNS query -> timeout/no answer; TCP to gateway service still works
+2: 169.254 / no lease: DISCOVER -> no OFFER (timeout)
+3: duplicate IP: inventory scan duplicate found=True in repo; planted duplicate detected by set
+7/8: segment isolation: policy verdict DENY (expected DENY)
+11: shared drive fails one dept: gpresult-equivalent scope eval: Office user does not receive policy
+12: monitor says down, users fine: TCP service check -> UP while ping unavailable
+9: branch cannot resolve HQ: Branch query failed while HQ DNS healthy locally
+4: local works, internet fails: route table check gateway correct=False; local subnet direct route present
+
+Remaining 4 cases need real VMs/switching (wrong virtual network,
+duplicate-IP ARP behavior, live firewall logs, branch DHCP options).
+Still requires Rees's host: pfSense HQ+branch, VLANs, IPsec/WireGuard.
