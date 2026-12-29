@@ -1,0 +1,4 @@
+ring,scope,deferral_days,deadline_days,failure_halt_threshold_pct
+Pilot,IT + lab devices (about 5 pct),0,3,10
+Broad,Department early adopters (about 25 pct),7,7,10
+Production,All remaining devices,14,14,20

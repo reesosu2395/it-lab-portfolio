@@ -1,8 +1,8 @@
 # IT Lab Portfolio — Rees Nelson
 
-Five connected, virtual IT labs that build one environment in stages: a small-business network, an Active Directory domain, a working help desk, an enterprise network with controlled troubleshooting faults, and monitoring that catches failures before users report them.
+Eight connected, virtual IT labs that build one environment in stages: a small-business network, an Active Directory domain, a working help desk, an enterprise network with controlled troubleshooting faults, and monitoring that catches failures before users report them — then extended into hybrid identity/Microsoft 365, virtualization/disaster recovery, and endpoint management/patching, the three areas current systems administrator postings screen for hardest.
 
-> **Status:** Reference run completed 2026-12-29 — personal VM build pending. Each lab was executed as a functional equivalent on a cloud VM (47/47 automated checks passed, screenshot evidence in each lab's `evidence/` folder; see [RUN-REPORT.md](RUN-REPORT.md)). The pfSense/Windows Server build on a personal Linux host is still to come — labs are not marked complete until that validation passes.
+> **Status:** Reference run completed 2026-12-29 — personal VM/tenant build pending. Each lab was executed as a functional equivalent on a cloud VM (68/68 automated checks passed across all eight labs, screenshot evidence in each lab's `evidence/` folder; see [RUN-REPORT.md](RUN-REPORT.md)). The pfSense/Windows Server build on a personal Linux host and the Entra ID/Intune build in a personal dev tenant are still to come — labs are not marked complete until that validation passes.
 
 ## The labs
 
@@ -13,12 +13,15 @@ Five connected, virtual IT labs that build one environment in stages: a small-bu
 | 03 | [Network Monitoring](labs/03-network-monitoring/README.md) | Zabbix, SNMP, agents, dashboards, tested alerts | Reference run completed — personal VM build pending |
 | 04 | [Network Troubleshooting + Enterprise Networking](labs/04-troubleshooting-enterprise-networking/README.md) | VLAN-style segmentation, branch VPN, least-privilege rules, fault diagnosis | Reference run completed — personal VM build pending |
 | 05 | [Active Directory / Identity](labs/05-active-directory-identity/README.md) | Domain services, OUs, groups, GPOs, DNS, account lifecycle | Reference run completed — personal VM build pending |
+| 06 | [Hybrid Identity & Microsoft 365](labs/06-hybrid-identity-m365/README.md) | Entra ID sync, Conditional Access, MFA, M365 licensing/lifecycle | Reference run completed — personal tenant build pending |
+| 07 | [Virtualization & Disaster Recovery](labs/07-virtualization-disaster-recovery/README.md) | Hyper-V/ESXi, VM lifecycle, Veeam 3-2-1 backups, restore drills | Reference run completed — personal host build pending |
+| 08 | [Endpoint Management & Patching](labs/08-endpoint-management-patching/README.md) | Intune enrollment, compliance, update rings, app deployment, co-management | Reference run completed — personal tenant build pending |
 
 ## Recommended build order
 
 The folders keep the portfolio order above. Build them in dependency order:
 
-**02 Small Business Network → 05 Active Directory → 01 Help Desk → 04 Enterprise + Troubleshooting → 03 Monitoring**
+**02 Small Business Network → 05 Active Directory → 01 Help Desk → 04 Enterprise + Troubleshooting → 03 Monitoring → 06 Hybrid Identity/M365 → 08 Endpoint Management → 07 Virtualization/DR** (07 can move earlier — it hosts and protects the rest)
 
 ## Shared lab design
 
@@ -44,6 +47,9 @@ Full addressing is in [shared/ip-plan.csv](shared/ip-plan.csv). The monitoring s
 - Help-desk intake, prioritization, escalation, documentation, and KB writing
 - Systematic troubleshooting across physical, addressing, routing, DNS, DHCP, firewall, and identity layers
 - Zabbix monitoring, SNMP, agents, triggers, dashboards, and incident response
+- Microsoft Entra ID hybrid identity, Conditional Access, MFA, Microsoft 365 licensing and lifecycle
+- Hyper-V/VMware virtualization, VM lifecycle, Veeam backup design, 3-2-1 strategy, RTO/RPO restore testing
+- Microsoft Intune enrollment, compliance policies, configuration profiles, staged update rings, co-management
 - PowerShell, Bash, and Python automation for repeatable setup and validation
 
 ## Host

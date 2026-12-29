@@ -1,0 +1,6 @@
+policy,users,condition,grant_or_block,purpose
+CA01-Require-MFA,All users (excl. break-glass),Any sign-in,Require MFA,Baseline account protection
+CA02-Block-Legacy-Auth,All users,Legacy protocols (IMAP/POP/SMTP AUTH/basic),Block,Close the MFA bypass path
+CA03-Compliant-Device-M365,Office + Sales groups,Exchange/Teams/SharePoint access,Require compliant or hybrid-joined device,Only managed devices reach company data
+CA04-Admin-Protection,Admin roles,Azure/M365 admin portals,Require MFA + compliant device,Privileged access hardening
+CA05-Risky-SignIn,All users,Sign-in risk medium or higher,Require MFA + password change,Risk-based step-up (Entra ID P2)

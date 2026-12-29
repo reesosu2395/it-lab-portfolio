@@ -131,3 +131,83 @@ validation logic demonstrably work. The **personal VM build remains
 pending** on Rees's Linux host, which is where pfSense, Windows Server,
 osTicket, and Zabbix evidence should replace/augment these captures.
 Nothing in this report should be read as claiming that build is done.
+
+---
+
+## Addendum — Labs 06–08 reference run (2026-12-29)
+
+Three labs were added after a market comparison identified the gaps
+current systems administrator postings screen for: cloud/hybrid identity
+(Azure, Entra ID, Microsoft 365, Intune), production virtualization
+(VMware/Hyper-V), and named backup/DR tooling with restore testing.
+They were reference-run the same day, under the same rules as labs
+01–05: functional equivalents on the Muse VM, real tests, honest
+labels, no tenant or hypervisor involved. Harness:
+`reference-run/lab06_08.py`.
+
+### Lab 06 — Hybrid Identity & Microsoft 365 — 7/7 checks passed
+
+Identity-sync simulation seeded from Lab 05's `users.csv`: six users
+provisioned to a simulated Entra ID with department groups, password
+hash sync and leaver-disable propagation verified. A Conditional Access
+evaluation engine mirroring `conditional-access-matrix.csv` decided six
+test sign-ins correctly (allow compliant+MFA; block legacy auth; block
+unknown device; challenge for MFA, admin portal, and medium sign-in
+risk). Group-based licensing assigned Microsoft 365 to all synced
+users; the break-glass account is unlicensed and CA-excluded by design.
+
+Evidence: `labs/06-hybrid-identity-m365/evidence/01-identity-sync-licensing.png`,
+`02-conditional-access.png`, `reference-run-output.txt`.
+
+Still requires Rees's tenant: a real Microsoft 365 Developer Program or
+trial tenant, Entra Cloud Sync/Connect against DC01, CA policies
+enforced (report-only first), hybrid join, sign-in log evidence. The
+lab README includes the exact free-tier setup path and tenant
+requirements.
+
+### Lab 07 — Virtualization & Disaster Recovery — 7/7 checks passed
+
+Capacity math over `vm-inventory.csv` (6 VMs, 10 vCPU, 19 GB RAM,
+188 GB thin disk): fits a 32 GB host with hypervisor headroom, vCPU
+overcommit within 2:1 on 8 cores. GFS retention simulation over 90
+days produced 21 restore points (14 daily + 4 weekly + 3 monthly).
+The backup policy defines a 3-2-1 offsite/offline copy job and RPO/RTO
+targets for every job. A real file-level drill archived three payload
+files (tar.gz), deleted the source, restored it, and verified SHA-256
+checksums on every file, timed well under the 1-hour RTO target.
+
+Evidence: `labs/07-virtualization-disaster-recovery/evidence/01-capacity-backup-policy.png`,
+`02-restore-drill.png`, `reference-run-output.txt`.
+
+Still requires Rees's host: Hyper-V or ESXi, VM template/lifecycle
+practice, Veeam Community Edition jobs to separate storage, and a
+full-VM restore drill with service verification. Free/eval paths are
+documented in the lab README (note: Broadcom-era ESXi free licensing
+has changed — check current terms).
+
+### Lab 08 — Endpoint Management & Patching — 7/7 checks passed
+
+The lab's own `Test-DeviceCompliance.py` evaluated a five-device
+inventory and flagged exactly the three planted violations (BitLocker
+off, OS build below 23H2, firewall off + Defender unhealthy); the two
+clean devices passed, and the worst device would be blocked by Lab
+06's CA03 policy. A staged update-ring simulation over a 200-device
+fleet halted correctly at the pilot ring (2/10 failures = 20% vs a 10%
+halt threshold), protecting Broad/Production, with deferrals
+increasing by stage. App deployment targeting verified required vs
+group-scoped assignment.
+
+Evidence: `labs/08-endpoint-management-patching/evidence/01-device-compliance.png`,
+`02-update-rings.png`, `reference-run-output.txt`.
+
+Still requires Rees's tenant: Intune enrollment of a real Windows VM
+in the Lab 06 dev/trial tenant, compliance flip/recovery, CA block
+proof, update ring and app install status, co-management plan.
+
+### Updated totals
+
+Labs 06–08: 21 automated checks, 21 passed, 6 screenshots.
+Portfolio total: **68/68 checks, 16 screenshots**, raw output for
+every lab. Status wording is unchanged in spirit: reference-run
+verified, personal VM/tenant/host builds pending, nothing marked
+simply "Completed."

@@ -1,0 +1,16 @@
+== Lab 07 reference run: capacity, backup policy, restore drill ==
+Inventory: 6 VMs, 10 vCPU, 19 GB RAM, 188 GB thin disk
+[PASS] Capacity: RAM fits 32 GB host with hypervisor headroom — 19/32 GB
+[PASS] Capacity: vCPU overcommit within 2:1 on 8-core host — 10 vCPU on 8 cores
+[PASS] GFS retention simulation (90 days) — 14 daily + 4 weekly + 3 monthly = 21 restore points
+[PASS] 3-2-1: offsite/offline copy job defined — weekly copy job present
+[PASS] RPO/RTO targets defined for every job
+[PASS] Restore drill: checksums verified — restore 0.00s, well under 1 h RTO
+[PASS] Restore drill: timed restore within RTO target
+
+Lab 07: 7/7 checks passed
+
+== File-level backup/restore drill (real) ==
+Backup archive: 518 bytes in 0.00s
+Simulated loss: source deleted; restored in 0.00s
+[PASS] SHA-256 checksums match after restore (3 files)

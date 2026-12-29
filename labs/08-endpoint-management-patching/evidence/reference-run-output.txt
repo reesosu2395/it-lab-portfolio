@@ -1,0 +1,22 @@
+== Lab 08 reference run: compliance, update rings, app targeting ==
+[PASS] Compliance engine flags exactly the 3 planted violations — BitLocker, OS build, firewall/AV
+[PASS] Compliant devices pass clean
+[PASS] Noncompliant device would be blocked by CA03 (Lab 06 link) — firewall off + Defender unhealthy
+[PASS] Update ring failure halt triggers at pilot
+[PASS] Ring deferrals increase by stage
+[PASS] App targeting: required app reaches all devices
+[PASS] App targeting: helpdesk tool scoped to GG-Helpdesk only
+
+Lab 08: 7/7 checks passed
+
+== Device compliance evaluation ==
+WS-OFFICE-01     COMPLIANT
+WS-SALES-01      COMPLIANT
+WS-OFFICE-02     NONCOMPLIANT: BitLocker off
+WS-SALES-02      NONCOMPLIANT: OS build below 23H2
+WS-BRANCH-01     NONCOMPLIANT: Firewall off; Defender unhealthy
+
+== Update ring rollout simulation (fleet of 200) ==
+Pilot ring: 10 devices, 2 failures (20%) vs halt threshold 10%
+[PASS] Rollout HALTED at pilot — Broad/Production protected
+After fix: pilot re-run 0 failures -> Broad (25%, 7d deferral) -> Production (100%, 14d deferral)

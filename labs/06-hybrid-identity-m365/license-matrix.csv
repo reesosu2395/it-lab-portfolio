@@ -1,0 +1,5 @@
+group,license,services,reason
+GG-Office-Users,Microsoft 365 E3 (dev tenant E5),Exchange/Teams/SharePoint/OneDrive,Core productivity for office staff
+GG-Sales-Users,Microsoft 365 E3 (dev tenant E5),Exchange/Teams/SharePoint/OneDrive,Core productivity for sales staff
+GG-Helpdesk,Microsoft 365 E3 + Entra ID P2,Above + Conditional Access admin,P2 for CA policy administration practice
+Admins (break-glass),None,Entra ID only,Break-glass stays unlicensed and excluded from CA

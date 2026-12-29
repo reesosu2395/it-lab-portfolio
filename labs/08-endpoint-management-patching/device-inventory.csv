@@ -1,0 +1,6 @@
+device,user,bitlocker,os_build,firewall,defender
+WS-OFFICE-01,alex.morgan,on,22631,on,healthy
+WS-SALES-01,casey.brooks,on,22631,on,healthy
+WS-OFFICE-02,jordan.lee,off,22631,on,healthy
+WS-SALES-02,riley.chen,on,22000,on,healthy
+WS-BRANCH-01,morgan.patel,on,22631,off,unhealthy

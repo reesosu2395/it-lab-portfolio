@@ -1,0 +1,5 @@
+job,vms,schedule,retention,target,rpo_hours,rto_hours
+Nightly-Critical,"PFS-HQ, DC01",Daily 22:00,"14 daily, 4 weekly, 3 monthly",Repository disk,24,1
+Nightly-Standard,"HELPDESK01, MON01",Daily 23:00,"14 daily, 4 weekly",Repository disk,24,2
+Weekly-Clients,"WS-OFFICE-01, WS-SALES-01",Sunday 01:00,4 weekly,Repository disk,168,4
+Offsite-Copy,All backup files,Weekly after jobs,4 weekly,Offline USB rotation or cloud bucket,168,4

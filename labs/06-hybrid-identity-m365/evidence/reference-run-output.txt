@@ -1,0 +1,18 @@
+== Lab 06 reference run: identity sync + Conditional Access + licensing ==
+[PASS] Initial sync: 6 users provisioned to Entra ID — 6 synced identities
+[PASS] Sync scope: department groups carried over — GG-Office-Users / GG-Sales-Users
+[PASS] Password hash sync: on-prem change reaches cloud
+[PASS] Leaver disable on-prem blocks cloud sign-in
+[PASS] Conditional Access scenarios — 6/6 correct
+[PASS] Group-based licensing assigns M365 to all synced users — Exchange/Teams/SharePoint via group membership
+[PASS] Break-glass account unlicensed + CA-excluded by design
+
+Lab 06: 7/7 checks passed
+
+== Conditional Access test sign-ins ==
+[PASS] Compliant device + MFA     -> ALLOW
+[PASS] Legacy IMAP client         -> BLOCK CA02 legacy auth
+[PASS] Unknown/BYOD device        -> BLOCK CA03 compliant device
+[PASS] No MFA yet                 -> CHALLENGE CA01 MFA
+[PASS] Admin portal, no MFA       -> CHALLENGE CA04 admin MFA+device
+[PASS] Medium sign-in risk        -> CHALLENGE CA05 risk step-up

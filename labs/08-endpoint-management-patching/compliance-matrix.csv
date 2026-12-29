@@ -1,0 +1,6 @@
+setting,requirement,noncompliant_action,reason
+BitLocker encryption,Required,Mark noncompliant + notify user,Data protection on lost/stolen devices
+Minimum OS build,Windows 11 23H2 or later,Mark noncompliant,Keep fleet on supported builds
+Firewall,Enabled,Mark noncompliant,Baseline network protection
+Defender antivirus,Healthy and up to date,Mark noncompliant,Endpoint protection posture
+Password/PIN,Required with complexity,Mark noncompliant,Prevent unauthenticated access

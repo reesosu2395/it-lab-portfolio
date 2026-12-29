@@ -1,0 +1,7 @@
+vm,role,vcpu,ram_gb,disk_gb,backup_priority
+PFS-HQ,Router/firewall,1,1,8,Critical
+DC01,Domain controller/DNS,2,4,50,Critical
+HELPDESK01,Ticketing,1,2,20,Standard
+MON01,Monitoring,2,4,30,Standard
+WS-OFFICE-01,Domain client,2,4,40,Low
+WS-SALES-01,Department client,2,4,40,Low
