@@ -1,8 +1,8 @@
 # IT Lab Portfolio — Rees Nelson
 
-Eight connected, virtual IT labs that build one environment in stages: a small-business network, an Active Directory domain, a working help desk, an enterprise network with controlled troubleshooting faults, and monitoring that catches failures before users report them — then extended into hybrid identity/Microsoft 365, virtualization/disaster recovery, and endpoint management/patching, the three areas current systems administrator postings screen for hardest.
+Eleven connected, virtual IT labs that build one environment in stages: a small-business network, an Active Directory domain, a working help desk, an enterprise network with controlled troubleshooting faults, and monitoring that catches failures before users report them — then extended into hybrid identity/Microsoft 365, virtualization/disaster recovery, and endpoint management/patching, and finally Azure infrastructure, Ansible automation/configuration management, and Linux systems administration — the areas current systems administrator postings screen for hardest.
 
-> **Status:** Reference run completed 2026-12-29 — personal VM/tenant build pending. Each lab was executed as a functional equivalent on a cloud VM (68/68 automated checks passed across all eight labs, screenshot evidence in each lab's `evidence/` folder; see [RUN-REPORT.md](RUN-REPORT.md)). The pfSense/Windows Server build on a personal Linux host and the Entra ID/Intune build in a personal dev tenant are still to come — labs are not marked complete until that validation passes.
+> **Status:** Reference run completed 2026-12-29 — personal VM/tenant build pending. Each lab was executed as a functional equivalent on a cloud VM (90/90 automated checks passed across all eleven labs, screenshot evidence in each lab's `evidence/` folder; see [RUN-REPORT.md](RUN-REPORT.md)). The pfSense/Windows Server build on a personal Linux host and the Entra ID/Intune build in a personal dev tenant are still to come — labs are not marked complete until that validation passes.
 
 ## The labs
 
@@ -16,12 +16,15 @@ Eight connected, virtual IT labs that build one environment in stages: a small-b
 | 06 | [Hybrid Identity & Microsoft 365](labs/06-hybrid-identity-m365/README.md) | Entra ID sync, Conditional Access, MFA, M365 licensing/lifecycle | Reference run completed — personal tenant build pending |
 | 07 | [Virtualization & Disaster Recovery](labs/07-virtualization-disaster-recovery/README.md) | Hyper-V/ESXi, VM lifecycle, Veeam 3-2-1 backups, restore drills | Reference run completed — personal host build pending |
 | 08 | [Endpoint Management & Patching](labs/08-endpoint-management-patching/README.md) | Intune enrollment, compliance, update rings, app deployment, co-management | Reference run completed — personal tenant build pending |
+| 09 | [Azure Infrastructure](labs/09-azure-infrastructure/README.md) | VNets/NSGs, Azure VMs, Backup, Monitor, RBAC, Policy, cost budgets (AZ-104 aligned) | Reference run completed — personal Azure build pending |
+| 10 | [Automation & Configuration Management](labs/10-automation-configuration-management/README.md) | Ansible playbooks, idempotency, check mode, Vault, inventory design, DSC concepts | Reference run completed — personal host build pending |
+| 11 | [Linux Systems Administration](labs/11-linux-systems-administration/README.md) | systemd, journald, SSH hardening, users/sudo, patching, LVM, shell scripting | Reference run completed — personal host build pending |
 
 ## Recommended build order
 
 The folders keep the portfolio order above. Build them in dependency order:
 
-**02 Small Business Network → 05 Active Directory → 01 Help Desk → 04 Enterprise + Troubleshooting → 03 Monitoring → 06 Hybrid Identity/M365 → 08 Endpoint Management → 07 Virtualization/DR** (07 can move earlier — it hosts and protects the rest)
+**02 Small Business Network → 05 Active Directory → 01 Help Desk → 04 Enterprise + Troubleshooting → 03 Monitoring → 06 Hybrid Identity/M365 → 08 Endpoint Management → 07 Virtualization/DR → 09 Azure → 11 Linux Admin → 10 Automation** (07 can move earlier — it hosts and protects the rest; 10 automates everything before it)
 
 ## Shared lab design
 
@@ -50,6 +53,9 @@ Full addressing is in [shared/ip-plan.csv](shared/ip-plan.csv). The monitoring s
 - Microsoft Entra ID hybrid identity, Conditional Access, MFA, Microsoft 365 licensing and lifecycle
 - Hyper-V/VMware virtualization, VM lifecycle, Veeam backup design, 3-2-1 strategy, RTO/RPO restore testing
 - Microsoft Intune enrollment, compliance policies, configuration profiles, staged update rings, co-management
+- Microsoft Azure infrastructure: VNets/NSGs, VM lifecycle, Azure Backup/Monitor, RBAC, Azure Policy, cost management (AZ-104 aligned)
+- Ansible automation and configuration management: idempotent playbooks, check mode/diff, Vault, inventory design; PowerShell DSC concepts
+- Linux systems administration: systemd services/timers, journald analysis, SSH hardening, users/sudo, patching, LVM, shell scripting
 - PowerShell, Bash, and Python automation for repeatable setup and validation
 
 ## Host

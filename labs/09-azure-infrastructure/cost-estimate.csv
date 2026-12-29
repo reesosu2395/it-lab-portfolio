@@ -1,0 +1,7 @@
+resource,size_or_sku,hours_per_month,estimated_usd_month,notes
+Linux VM,B2s burstable,120,7.50,Auto-shutdown evenings; deallocated when idle
+Windows VM,B2s burstable,60,15.00,License-included image; practice blocks only
+Managed disks,2 x 64GB Standard SSD,730,9.60,Billed while disks exist even if VM deallocated
+Recovery Services vault,Standard backup <50GB,730,5.00,Plus storage consumed
+Azure Monitor,Basic metrics + 3 alerts,730,1.50,Log ingestion kept minimal
+Public IP,1 static,730,3.65,Web tier only

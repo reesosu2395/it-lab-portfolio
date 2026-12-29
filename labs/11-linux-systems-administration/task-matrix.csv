@@ -1,0 +1,10 @@
+area,task,command_or_file,proof
+systemd,Create and enable a service,systemctl enable --now lab-health.service,status active + journal entries
+systemd,Schedule with a timer,systemctl list-timers,Next run shown
+logging,Find errors in last hour,journalctl -p err --since -1h,Planted failure located
+ssh,Harden sshd,/etc/ssh/sshd_config + sshd -t,Password/root login refused
+identity,Grant sudo via drop-in,/etc/sudoers.d/lab-admins + visudo -c,Admin works non-admin denied
+patching,Apply updates,dnf update / apt upgrade,Reboot decision documented
+storage,Create and extend LV,pvcreate vgcreate lvcreate lvextend,df -h shows new size
+scripting,Backup with rotation,scripts/lab-backup.sh,Archives created old pruned
+audit,Run hardening audit,scripts/audit-linux.sh,Findings list addressed

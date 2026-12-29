@@ -1,0 +1,10 @@
+nsg,priority,direction,action,source,destination,port,purpose
+nsg-web,100,Inbound,Allow,Internet,snet-web,443,Public HTTPS to web tier
+nsg-web,110,Inbound,Deny,Internet,snet-web,22/3389,No public management access
+nsg-app,100,Inbound,Allow,snet-web,snet-app,8080,Web tier calls app tier
+nsg-app,110,Inbound,Deny,Internet,snet-app,Any,App tier never public
+nsg-data,100,Inbound,Allow,snet-app,snet-data,1433,App tier queries data tier
+nsg-data,110,Inbound,Deny,snet-web,snet-data,Any,Web tier must not reach data directly
+nsg-data,120,Inbound,Deny,Internet,snet-data,Any,Data tier never public
+nsg-mgmt,100,Inbound,Allow,AdminIP,snet-mgmt,22/3389,Admin jump access only
+nsg-mgmt,110,Inbound,Deny,Internet,snet-mgmt,22/3389,Block all other management attempts

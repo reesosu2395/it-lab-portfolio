@@ -1,0 +1,5 @@
+identity,role,scope,can_do,cannot_do
+Lab owner,Owner,rg-lab,Full control of lab resources,Manage subscription billing
+Helpdesk test user,Virtual Machine Contributor,rg-lab,Start/stop/restart VMs,Change NSGs or RBAC
+Auditor test user,Reader,rg-lab,View all resources and metrics,Modify or delete anything
+Backup operator,Backup Operator,Recovery Services vault,Run backups and restores,Delete vault or change retention

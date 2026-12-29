@@ -14,3 +14,9 @@ identity/M365, virtualization/DR, endpoint management) — identity sync
 and Conditional Access evaluation, capacity/retention math plus a real
 backup/restore drill, and compliance/update-ring/app-targeting logic.
 Same honesty rules: equivalents, not a real tenant or hypervisor.
+
+Addendum 2 (2026-12-29): `lab09_11.py` covers labs 09–11 (Azure
+design logic, real Ansible idempotency against localhost, Linux admin
+audits/scripts in sandbox dirs). Requires `ansible-core` for Lab 10
+(`pip install ansible-core`). Same honesty rules: equivalents and
+sandbox runs, not a real Azure subscription or production fleet.

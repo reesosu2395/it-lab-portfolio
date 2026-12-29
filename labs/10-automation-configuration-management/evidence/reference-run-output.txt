@@ -1,0 +1,66 @@
+== Lab 10 real Ansible run against localhost (sandbox) ==
+  ansible-playbook [core 2.21.7]
+  check mode recap ok/changed/failed = (5, 5, 0)
+[PASS] Check mode runs and predicts changes without applying
+  first apply recap ok/changed/failed = (5, 5, 0)
+[PASS] First apply converges sandbox state (changed>0, failed=0)
+  second apply recap ok/changed/failed = (5, 0, 0)
+[PASS] IDEMPOTENCY: second run changed=0
+[PASS] Deployed artifacts correct (banner, user manifest, homes)
+[PASS] Hardening fragment deployed (root/password auth off)
+[PASS] Ansible Vault encrypt/decrypt round-trip (throwaway secret, deleted)
+[PASS] Example inventory parses (linux/windows/web/db groups)
+
+-- first apply --
+
+PLAY [Lab baseline (sandbox)] **************************************************
+
+TASK [Ensure sandbox directories exist] ****************************************
+changed: [localhost] => (item=etc)
+changed: [localhost] => (item=home)
+changed: [localhost] => (item=logs)
+
+TASK [Deploy lab banner (hardening artifact)] **********************************
+changed: [localhost]
+
+TASK [Deploy SSH hardening fragment] *******************************************
+changed: [localhost]
+
+TASK [Provision lab user home directories] *************************************
+changed: [localhost] => (item=alex.morgan)
+changed: [localhost] => (item=jordan.lee)
+changed: [localhost] => (item=casey.brooks)
+
+TASK [Deploy user manifest] ****************************************************
+changed: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=5    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+-- second apply --
+
+PLAY [Lab baseline (sandbox)] **************************************************
+
+TASK [Ensure sandbox directories exist] ****************************************
+ok: [localhost] => (item=etc)
+ok: [localhost] => (item=home)
+ok: [localhost] => (item=logs)
+
+TASK [Deploy lab banner (hardening artifact)] **********************************
+ok: [localhost]
+
+TASK [Deploy SSH hardening fragment] *******************************************
+ok: [localhost]
+
+TASK [Provision lab user home directories] *************************************
+ok: [localhost] => (item=alex.morgan)
+ok: [localhost] => (item=jordan.lee)
+ok: [localhost] => (item=casey.brooks)
+
+TASK [Deploy user manifest] ****************************************************
+ok: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=5    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

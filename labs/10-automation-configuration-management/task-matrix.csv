@@ -1,0 +1,12 @@
+playbook,task,module,idempotent_proof
+users,Create department groups,ansible.builtin.group,Second run ok not changed
+users,Create users from variables,ansible.builtin.user,Second run ok not changed
+users,Remove leaver account,ansible.builtin.user state=absent,User gone and rerun clean
+hardening,SSH PermitRootLogin no,ansible.builtin.lineinfile,Config stable across runs
+hardening,Deploy banner/motd,ansible.builtin.copy,Checksum unchanged on rerun
+hardening,Firewall default deny,community.general.ufw,Rules converge without duplicates
+patching,Update package cache,ansible.builtin.apt,Cache age guard prevents churn
+patching,Apply security updates,ansible.builtin.apt upgrade=safe,No packages change on rerun
+patching,Reboot if required,ansible.builtin.reboot,Only when reboot-required flag exists
+windows,Create local user,ansible.windows.win_user,Second run ok not changed
+windows,Install Windows feature,ansible.windows.win_feature,Feature present and stable

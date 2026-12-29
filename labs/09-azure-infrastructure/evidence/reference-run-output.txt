@@ -1,0 +1,26 @@
+== Lab 09 Azure design validation (equivalent, no tenant) ==
+[PASS] CIDR plan: 4 subnets in 10.20.0.0/16, no overlaps
+  NSG Internet -> snet-web:443 = Allow
+  NSG Internet -> snet-data:1433 = Deny
+  NSG snet-web -> snet-data:1433 = Deny
+  NSG snet-app -> snet-data:1433 = Allow
+  NSG Internet -> snet-mgmt:22 = Deny
+  NSG AdminIP -> snet-mgmt:22 = Allow
+[PASS] NSG evaluation: 6/6 flows correct (priority order, first match)
+[PASS] RBAC: Reader cannot modify, VM Contributor cannot change NSG/RBAC
+  policy vm-web-01 violations: none
+  policy vm-data-01 violations: ['allowed-locations', 'require-tags', 'deny-public-ip-data', 'audit-backup']
+[PASS] Azure Policy evaluation flags exactly the noncompliant resource
+  estimated lab cost: $42.25/month with auto-shutdown discipline
+[PASS] Cost estimate under $50/mo budget guardrail
+[PASS] Backup + Monitor design present (vault policy, alert thresholds in README)
+[PASS] Lab script Test-AzureDesign.py exits 0
+
+PASS CIDR plan: 4 subnets inside 10.20.0.0/16, no overlaps
+PASS NSG Internet -> snet-web:443 = Allow (want Allow)
+PASS NSG Internet -> snet-data:1433 = Deny (want Deny)
+PASS NSG snet-web -> snet-data:1433 = Deny (want Deny)
+PASS NSG snet-app -> snet-data:1433 = Allow (want Allow)
+PASS NSG Internet -> snet-mgmt:22 = Deny (want Deny)
+PASS NSG AdminIP -> snet-mgmt:22 = Allow (want Allow)
+PASS cost estimate total $42.25/month (budget alert recommended at $25)

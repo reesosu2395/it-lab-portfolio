@@ -1,0 +1,13 @@
+== Lab 11 Linux administration (sandbox, no system changes) ==
+  systemctl is-system-running: running
+[PASS] systemd unit file well-formed (Unit/Service/Install, ExecStart)
+  log analysis: 7 failed logins, 2 service failure lines, top source sshd
+[PASS] Log analysis finds planted auth failures + service failure
+[PASS] SSH audit distinguishes weak vs hardened config
+[PASS] Audit reports UID-0 accounts and login shells
+[PASS] Permission audit finds world-writable file
+  backup rotation: 5 runs, retained 3 archives (keep=3)
+[PASS] Backup script creates archives and rotates to keep-count
+[PASS] Latest archive readable and contains payload
+  regular users on this VM: 0; kernel: 7.0.0-58-generic
+[PASS] User/kernel inventory gathered read-only

@@ -1,0 +1,6 @@
+policy,effect,scope,noncompliant_example
+Allowed locations (one region),Deny,Subscription,VM created in a second region
+Require env and owner tags,Deny,rg-lab,Untagged storage account
+Deny public IP on data tier,Deny,snet-data,NIC with public IP in data subnet
+Audit VMs without managed disks,Audit,rg-lab,VM using unmanaged VHD
+Audit backup not enabled,Audit,rg-lab,VM with no backup policy

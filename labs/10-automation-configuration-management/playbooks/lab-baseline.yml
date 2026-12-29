@@ -1,0 +1,50 @@
+---
+# Reference-run playbook: proves idempotent file/group/user-style state
+# management inside a sandbox directory on localhost. On a real control
+# node, point the inventory at lab VMs and swap sandbox paths for system
+# paths (with become: true).
+- name: Lab baseline (sandbox)
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    sandbox: "{{ playbook_dir }}/../sandbox"
+    lab_users: [alex.morgan, jordan.lee, casey.brooks]
+  tasks:
+    - name: Ensure sandbox directories exist
+      ansible.builtin.file:
+        path: "{{ sandbox }}/{{ item }}"
+        state: directory
+        mode: "0755"
+      loop: [etc, home, logs]
+
+    - name: Deploy lab banner (hardening artifact)
+      ansible.builtin.copy:
+        dest: "{{ sandbox }}/etc/motd"
+        mode: "0644"
+        content: |
+          Authorized lab use only. Activity may be logged.
+
+    - name: Deploy SSH hardening fragment
+      ansible.builtin.copy:
+        dest: "{{ sandbox }}/etc/sshd_hardening.conf"
+        mode: "0600"
+        content: |
+          PermitRootLogin no
+          PasswordAuthentication no
+          MaxAuthTries 3
+
+    - name: Provision lab user home directories
+      ansible.builtin.file:
+        path: "{{ sandbox }}/home/{{ item }}"
+        state: directory
+        mode: "0750"
+      loop: "{{ lab_users }}"
+
+    - name: Deploy user manifest
+      ansible.builtin.copy:
+        dest: "{{ sandbox }}/etc/lab-users.txt"
+        mode: "0644"
+        content: |
+          {% for u in lab_users %}{{ u }}
+          {% endfor %}

@@ -211,3 +211,65 @@ Portfolio total: **68/68 checks, 16 screenshots**, raw output for
 every lab. Status wording is unchanged in spirit: reference-run
 verified, personal VM/tenant/host builds pending, nothing marked
 simply "Completed."
+
+## Addendum — Labs 09–11 reference run (2026-12-29)
+
+Three Tier-1 labs were added the same day, targeting the next screening
+keywords: Azure infrastructure (AZ-104 aligned), Ansible automation/
+configuration management, and Linux systems administration. Same rules:
+functional equivalents, real tests, honest labels. Harness:
+`reference-run/lab09_11.py`.
+
+### Lab 09 — Azure Infrastructure — 7/7 checks passed
+
+CIDR plan validated (four /24 subnets inside 10.20.0.0/16, no overlaps).
+NSG evaluation engine mirroring `nsg-rules.csv` decided 6/6 flows
+correctly (public 443 allowed; data tier denied from Internet and web
+tier; management only from admin IP). RBAC logic verified Reader and
+VM Contributor boundaries. Azure Policy evaluation flagged exactly the
+planted noncompliant resource (wrong region, missing tags, public IP
+on data tier, no backup). Cost estimate totals $42.25/month with
+auto-shutdown discipline, under the $50 guardrail. The lab's own
+`Test-AzureDesign.py` exits 0.
+
+Still requires Rees's Azure free account: real VNet/NSG/VM deployment,
+Azure Backup restore, Monitor alert firing, Policy enforcement, cost
+review, and clean resource-group deletion — exact cost-safe steps in
+the lab README.
+
+### Lab 10 — Automation & Configuration Management — 7/7 checks passed
+
+**Real Ansible** (ansible-core 2.21.7, pip-installed for the run)
+executed `playbooks/lab-baseline.yml` against localhost in a sandbox
+directory: check mode predicted changes without applying them, first
+apply converged state (changed=5), **second apply reported changed=0
+— idempotency proven**. Deployed artifacts (banner, SSH hardening
+fragment, user manifest, home directories) verified. Ansible Vault
+encrypt/decrypt round-trip with a throwaway secret (deleted after).
+Example inventory parses with linux/windows/web/db groups.
+
+Still requires Rees's host: control node targeting real lab VMs over
+SSH/WinRM, user provisioning against real accounts, hardening/patching
+task lists, DSC comparison on a Windows target.
+
+### Lab 11 — Linux Systems Administration — 8/8 checks passed
+
+Run on this Ubuntu VM, sandbox-only, no system config changed:
+systemd unit-file validation (`systemctl is-system-running` reported
+running), log analysis locating 7 planted failed logins and the
+service-failure lines, the lab's `audit-linux.sh` distinguishing weak
+vs hardened sshd_config and reporting UID-0 accounts, a
+world-writable-file permission audit, and `lab-backup.sh` executed
+five times with rotation correctly retaining 3 archives, latest
+archive verified readable.
+
+Still requires Rees's host: Rocky/Alma/Ubuntu VM build — custom
+service + timer, SSH key-only enforcement, sudoers drop-in, LVM
+create/extend, patching with reboot decision.
+
+### Updated totals
+
+Labs 09–11: 22 automated checks, 22 passed, 6 screenshots.
+Portfolio total: **90/90 checks, 22 screenshots** across eleven labs.
+Status wording unchanged: reference-run verified, personal
+VM/tenant/host/Azure builds pending, nothing marked simply "Completed."
